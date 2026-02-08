@@ -1,0 +1,64 @@
+% Homework 1. Metamodeling.
+% Please use the following names for the concepts in the homework.
+
+% Camera  communicatesWith ComputerInstance computerRepository computers ComputerType
+% computerType Controller CPS CPSModel dependsOnSpecificSoftware designs
+% directAlarmConnection directSensorConnection extraHardware FireAlarm Hardware
+% HeatController installedSoftwares LightController Sensor SmokeDetector SoftwareInstance
+% softwareRepository SoftwareType softwareType Thermometer VideoCard
+
+% % Write your metamodel below this
+%Each model consist of a single CPSModel, which will be the root element of the containment hierarchy of all objects in the document
+%The CPSModel may contain multiple different software types (SoftwareType) orgabuzed in a software repository (softwareRepository)
+%A software type (SoftwareType). describs a software in the market. Each software might be purchased and installed multiple times: those are called softeare instances.
+%Each software type may depend on multiple other software, which can be denoted by dependsOnSpecificSoftware reference.
+
+class CPSModel{
+    contains SoftwareType[0..*] softwareRepository
+    contains ComputerType[0..*] computerRepository
+    contains CPS[0..*] designs
+}
+
+class SoftwareType{
+     SoftwareType[0..*] dependsOnSpecificSoftware
+    
+}
+
+class SoftwareInstance{
+    SoftwareType softwareType
+}
+
+class ComputerType{
+    //contains ComputerInstance[0..*] computers
+}
+
+class ComputerInstance{
+     ComputerType computerType
+     contains SoftwareInstance[] installedSoftwares
+}
+
+class CPS{
+  contains ComputerInstance[0..*] computers
+}
+
+
+% % Please do not modify anything below this line. Do not delete this line!
+
+% Stage 1.
+
+% Close world assumption 1.
+!exists(CPSModel::new).
+!exists(SoftwareType::new).
+default !softwareRepository(*,*).
+default !dependsOnSpecificSoftware(*,*).
+
+% Instance model 1.
+CPSModel(model).
+/**
+    There are two kinds of Operating Systems in the repository.
+*/
+softwareRepository(model,raspberryPiOS).
+softwareRepository(model,fedoraLinux).
+/**
+    There are multiple image processing softwares.
+% directAlarmConnection(smokeDetector,fireAlarm).

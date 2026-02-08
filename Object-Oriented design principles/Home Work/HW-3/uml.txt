@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36" version="24.7.17">
+  <diagram name="Page-1" id="c4acf3e9-155e-7222-9cf6-157b1a14988f">
+    <mxGraphModel dx="954" dy="605" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Thing Class (Abstract Base Class) -->
+        <mxCell id="Thing" value="Thing" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="50" width="160" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="Thing-attributes" value="&lt;abstract&gt;Thing&lt;/abstract&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Thing" vertex="1">
+          <mxGeometry y="26" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Thing-methods" value="+move(): void&lt;br&gt;+explode(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Thing" vertex="1">
+          <mxGeometry y="52" width="160" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Settler Class (Extends Thing) -->
+        <mxCell id="Settler" value="Settler" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="200" width="160" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="Settler-attributes" value="-resources: List&lt;Resource&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Settler" vertex="1">
+          <mxGeometry y="26" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Settler-methods" value="+drill(Asteroid): void&lt;br&gt;+mine(Asteroid): void&lt;br&gt;+addResource(resource: Resource): void&lt;br&gt;+dropResource(resource: Resource): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Settler" vertex="1">
+          <mxGeometry y="60" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Robot Class (Extends Thing) -->
+        <mxCell id="Robot" value="Robot" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="200" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Robot-methods" value="+performTask(): void&lt;br&gt;+drill(Asteroid): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Robot" vertex="1">
+          <mxGeometry y="26" width="160" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Asteroid Class -->
+        <mxCell id="Asteroid" value="Asteroid" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="400" y="50" width="160" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Asteroid-attributes" value="-radioactive: boolean&lt;br&gt;-empty: boolean&lt;br&gt;-mantleThickness: int&lt;br&gt;-resources: List&lt;Resource&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Asteroid" vertex="1">
+          <mxGeometry y="26" width="160" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="Asteroid-methods" value="+drill(): void&lt;br&gt;+addThing(Thing): void&lt;br&gt;+removeThing(Thing): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Asteroid" vertex="1">
+          <mxGeometry y="78" width="160" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Resource Class -->
+        <mxCell id="Resource" value="Resource" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="450" width="160" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Resource-attributes" value="-type: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Resource" vertex="1">
+          <mxGeometry y="26" width="160" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Resource-methods" value="+getType(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Resource" vertex="1">
+          <mxGeometry y="52" width="160" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- Game Class (Singleton) -->
+        <mxCell id="Game" value="&lt;&lt;singleton&gt;&gt; Game" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="220" y="450" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Game-methods" value="+start(): void&lt;br&gt;+end(): void&lt;br&gt;+checkWin(): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="Game" vertex="1">
+          <mxGeometry y="52" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="relationship1" style="endArrow=block;dashed=0;html=1;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+          <source id="Settler" />
+          <target id="Thing" />
+        </mxCell>
+
+        <mxCell id="relationship2" style="endArrow=block;dashed=0;html=1;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+          <source id="Robot" />
+          <target id="Thing" />
+        </mxCell>
+
+        <mxCell id="relationship3" style="endArrow=open;dashed=0;html=1;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+          <source id="Asteroid" />
+          <target id="Resource" />
+        </mxCell>
+
+        <mxCell id="relationship4" style="endArrow=open;dashed=0;html=1;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+          <source id="Game" />
+          <target id="Asteroid" />
+        </mxCell>
+
+        <mxCell id="relationship5" style="endArrow=open;dashed=0;html=1;" parent="1" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+          <source id="Settler" />
+          <target id="Asteroid" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

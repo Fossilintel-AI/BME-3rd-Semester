@@ -1,0 +1,101 @@
+% Homework 1. Metamodeling.
+% Please use the following names for the concepts in the homework.
+
+% Camera  communicatesWith ComputerInstance computerRepository computers ComputerType
+% computerType Controller CPS CPSModel dependsOnSpecificSoftware designs
+% directAlarmConnection directSensorConnection extraHardware FireAlarm Hardware
+% HeatController installedSoftwares LightController Sensor SmokeDetector SoftwareInstance
+% softwareRepository SoftwareType softwareType Thermometer VideoCard
+
+% % Write your metamodel below this
+%Each model consist of a single CPSModel, which will be the root element of the containment hierarchy of all objects in the document
+%The CPSModel may contain multiple different software types (SoftwareType) orgabuzed in a software repository (softwareRepository)
+%A software type (SoftwareType). describs a software in the market. Each software might be purchased and installed multiple times: those are called softeare instances.
+%Each software type may depend on multiple other software, which can be denoted by dependsOnSpecificSoftware reference.
+
+class CPSModel{
+    contains SoftwareType[0..*] softwareRepository
+    contains ComputerType[0..*] computerRepository
+    contains CPS[0..*] designs
+}
+
+class SoftwareType{
+     SoftwareType[0..*] dependsOnSpecificSoftware
+    
+}
+
+class SoftwareInstance{
+    SoftwareType softwareType
+}
+
+class ComputerType{
+    //contains ComputerInstance[0..*] computers
+}
+
+class Hardware{
+   
+}
+
+class Sensor extends Hardware{}
+class Controller extends Hardware{}
+
+class Camera extends Sensor{
+
+    
+}
+
+class Thermometer extends Sensor{
+
+}
+
+class SmokeDetector extends Sensor{
+   FireAlarm[1..*] directAlarmConnection
+}
+
+class HeatController extends Controller{
+    
+}
+
+class LightController extends Controller{
+    
+}
+
+class FireAlarm extends Controller{
+   SmokeDetector[1..*] directSensorConnection
+}
+
+class VideoCard extends Hardware{
+}
+
+class DoorSensor extends Sensor{
+    DoorLock[1..*] monitors
+}
+
+class DoorLock extends Controller{
+    DoorSensor[1..*] monitoredBy
+}
+
+class MotionSensor extends Sensor{
+    LightController[1..*] activates
+}
+
+
+
+
+class ComputerInstance{
+     ComputerType computerType
+     contains SoftwareInstance[] installedSoftwares
+     contains Hardware[0..*] extraHardware
+     ComputerInstance[1..*] communicatesWith
+    % FireAlarm[0..*] directAlarmConnection
+    % SmokeDetector[0..*] directSensorConnection
+    
+}
+
+class CPS{
+  contains ComputerInstance[0..*] computers
+ 
+}
+
+
+    

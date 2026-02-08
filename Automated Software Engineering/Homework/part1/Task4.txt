@@ -1,0 +1,72 @@
+% Homework 1. Metamodeling.
+
+class Hardware{
+   
+}
+
+class Sensor extends Hardware{}
+class Controller extends Hardware{}
+
+class Camera extends Sensor{
+
+    
+}
+
+class Thermometer extends Sensor{
+
+}
+
+class SmokeDetector extends Sensor{
+    
+}
+
+class HeatController extends Controller{
+    
+}
+
+class LightController extends Controller{
+    
+}
+
+class FireAlarm extends Controller{
+    
+}
+
+class VideoCard extends Hardware{
+    
+}
+
+class ComputerInstance{
+     ComputerType computerType
+     contains SoftwareInstance[] installedSoftwares
+     contains Hardware[0..3] extraHardware
+}
+
+class CPS{
+  contains ComputerInstance[0..*] computers
+}
+
+
+% % Please do not modify anything below this line. Do not delete this line!
+
+% Stage 1.
+
+% Close world assumption 1.
+!exists(CPSModel::new).
+!exists(SoftwareType::new).
+default !softwareRepository(*,*).
+default !dependsOnSpecificSoftware(*,*).
+
+% Instance model 1.
+CPSModel(model).
+/**
+    There are two kinds of Operating Systems in the repository.
+*/
+softwareRepository(model,raspberryPiOS).
+softwareRepository(model,fedoraLinux).
+/**
+    There are multiple image processing softwares.
+*/
+softwareRepository(model,yolov8).
+softwareRepository(model,yolov10).
+% directAlarmConnection(smokeDetector,fireAlarm).

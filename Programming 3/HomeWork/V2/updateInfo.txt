@@ -1,0 +1,2 @@
+This version includes an update of the deposit, withdrawal and printing
+All this functionality works properly

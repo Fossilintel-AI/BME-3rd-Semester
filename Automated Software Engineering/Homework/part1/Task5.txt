@@ -1,0 +1,66 @@
+class CPSModel{
+    contains SoftwareType[0..*] softwareRepository
+    contains ComputerType[0..*] computerRepository
+    contains CPS[0..*] designs
+}
+
+class SoftwareType{
+     SoftwareType[0..*] dependsOnSpecificSoftware
+    
+}
+
+class SoftwareInstance{
+    SoftwareType softwareType
+}
+
+class ComputerType{
+    //contains ComputerInstance[0..*] computers
+}
+
+class Hardware{
+   
+}
+class Sensor extends Hardware{}
+class Controller extends Hardware{}
+
+class Camera extends Sensor{
+
+    
+}
+
+class Thermometer extends Sensor{
+
+}
+
+class SmokeDetector extends Sensor{
+   FireAlarm[1..*] directAlarmConnection
+}
+
+class HeatController extends Controller{
+    
+}
+class LightController extends Controller{
+    
+}
+
+class FireAlarm extends Controller{
+   SmokeDetector[1..*] directSensorConnection
+}
+
+class VideoCard extends Hardware{
+    
+}
+
+class ComputerInstance{
+     ComputerType computerType
+     contains SoftwareInstance[] installedSoftwares
+     contains Hardware[0..3] extraHardware
+     ComputerInstance[1..*] communicatesWith
+    % FireAlarm[0..*] directAlarmConnection
+    % SmokeDetector[0..*] directSensorConnection
+    
+}
+class CPS{
+  contains ComputerInstance[0..*] computers
+ 
+}
